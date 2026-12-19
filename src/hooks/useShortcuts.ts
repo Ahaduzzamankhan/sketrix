@@ -7,7 +7,7 @@ import { useDocumentStore } from '../stores/documentStore';
 import { useToolStore } from '../stores/toolStore';
 import { useWorkspaceStore } from '../stores/workspaceStore';
 import { getEngine } from '../canvas/engineRegistry';
-import { saveCurrent } from '../services/documentActions';
+import { saveCurrent, toggleFullscreen } from '../services/documentActions';
 import type { ToolId } from '../types';
 
 export interface ShortcutDef {
@@ -35,6 +35,7 @@ export const SHORTCUT_DEFS: ShortcutDef[] = [
   { keys: 'N', label: 'Sticky note tool' },
   { keys: 'Page Up / Page Down', label: 'Previous / next page' },
   { keys: 'F5', label: 'Start presentation' },
+  { keys: 'F11', label: 'Toggle full screen' },
   { keys: 'Esc', label: 'Commit text / close dialog / stop presenting' },
 ];
 
@@ -67,6 +68,12 @@ export function useShortcuts(): void {
         if (doc.editingTextId) { doc.endTextEdit(true); e.preventDefault(); return; }
         if (ws.activeDialog) { ws.closeDialog(); e.preventDefault(); return; }
         if (ws.presenter.active) { ws.stopPresenter(); e.preventDefault(); return; }
+        return;
+      }
+
+      if (e.key === 'F11') {
+        e.preventDefault();
+        void toggleFullscreen();
         return;
       }
 

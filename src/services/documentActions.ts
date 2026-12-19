@@ -734,4 +734,26 @@ export async function insertImageFile(file: File): Promise<void> {
   }
 }
 
+/** Toggle native full screen: Tauri window API on desktop, Fullscreen API in the browser. */
+export async function toggleFullscreen(): Promise<void> {
+  const ws = useWorkspaceStore.getState();
+  try {
+    if (isTauri()) {
+      const { getCurrentWindow } = await import('@tauri-apps/api/window');
+      const win = getCurrentWindow();
+      const current = await win.isFullscreen().catch(() => ws.isFullscreen);
+      await win.setFullscreen(!current);
+      ws.setFullscreen(!current);
+      return;
+    }
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else {
+      await document.documentElement.requestFullscreen();
+    }
+  } catch (err) {
+    toastError(err, 'Could not toggle full screen');
+  }
+}
+
 export { DOCUMENT_TEMPLATES };

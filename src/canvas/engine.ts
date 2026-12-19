@@ -1346,11 +1346,11 @@ export class CanvasEngine {
     const zoom = this.cam.scale;
     const toS = (wx: number, wy: number): Pt => ({ x: (wx - this.cam.x) * zoom, y: (wy - this.cam.y) * zoom });
     const top = toS(bounds.x + bounds.w / 2, bounds.y);
-    if (Math.hypot(top.x - sx, top.y - 26 - sy) <= 10) return 'rotate';
+    if (Math.hypot(top.x - sx, top.y - 26 - sy) <= 12) return 'rotate';
     for (const key of Object.keys(HANDLE_SIGNS) as (keyof typeof HANDLE_SIGNS)[]) {
       const [hx, hy] = HANDLE_SIGNS[key];
       const p = toS(bounds.x + ((hx + 1) / 2) * bounds.w, bounds.y + ((hy + 1) / 2) * bounds.h);
-      if (Math.hypot(p.x - sx, p.y - sy) <= 9) return key;
+      if (Math.hypot(p.x - sx, p.y - sy) <= 12) return key;
     }
     return null;
   }

@@ -4,13 +4,13 @@
 
 import { useEffect, useState } from 'react';
 import {
-  BookOpen, Contrast, Download, FileText, Keyboard, Moon, PanelRight, Play, Presentation, Redo2, Save, Search,
-  Settings, SquarePen, Sun, Undo2, Upload,
+  BookOpen, Contrast, Download, FileText, Keyboard, Maximize, Minimize, Moon, PanelRight, Play, Presentation, Redo2,
+  Save, Search, Settings, SquarePen, Sun, Undo2, Upload,
 } from 'lucide-react';
 import { useDocumentStore } from '../stores/documentStore';
 import { useWorkspaceStore, type ThemeMode } from '../stores/workspaceStore';
 import { isTauri, setPreference } from '../services/storage';
-import { goHome, openFilePicker, saveCurrent } from '../services/documentActions';
+import { goHome, openFilePicker, saveCurrent, toggleFullscreen } from '../services/documentActions';
 import type { WorkspaceType } from '../types';
 import { Logo } from '../components/Logo';
 import { IconBtn, TextBtn } from '../components/controls';
@@ -51,6 +51,18 @@ export function TopBar() {
     if (next && next !== docTitle) setTitle(next);
     else setTitleText(docTitle);
   };
+
+  const isFullscreen = useWorkspaceStore((s) => s.isFullscreen);
+
+  // Keep the store in sync when full screen is entered/exited outside the button
+  // (browser F11/Esc, OS window controls, Tauri window events).
+  useEffect(() => {
+    const onChange = () => {
+      useWorkspaceStore.getState().setFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
 
   const cycleTheme = () => {
     const next = THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
@@ -169,6 +181,13 @@ export function TopBar() {
       </IconBtn>
       <IconBtn label="Settings" onClick={() => openDialog('settings')}>
         <Settings size={16} />
+      </IconBtn>
+      <IconBtn
+        label={isFullscreen ? 'Exit full screen (F11)' : 'Full screen (F11)'}
+        active={isFullscreen}
+        onClick={() => void toggleFullscreen()}
+      >
+        {isFullscreen ? <Minimize size={16} /> : <Maximize size={16} />}
       </IconBtn>
       <IconBtn
         label={rightPanelOpen ? 'Hide inspector panel' : 'Show inspector panel'}
