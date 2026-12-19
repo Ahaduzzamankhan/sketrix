@@ -781,6 +781,8 @@ export interface DrawPageOptions {
   editingId?: string | null;
   includeBackground?: boolean;
   cull?: boolean;
+  /** Editor-only: stroke a border around fixed-size pages (exports pass false). */
+  pageBorder?: boolean;
 }
 
 /** Draw a page background, PDF bitmap and visible objects in world coordinates. */
@@ -826,6 +828,13 @@ export function drawPageContent(ctx: CanvasRenderingContext2D, page: SketrixPage
     if (layer && layer.opacity < 1) ctx.globalAlpha = Math.max(0, layer.opacity);
     drawObject(ctx, obj, doc, opts.editingId);
     ctx.restore();
+  }
+  if (!opts.infinite && opts.pageBorder) {
+    ctx.beginPath();
+    ctx.rect(bgRect.x, bgRect.y, bgRect.w, bgRect.h);
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
   }
   ctx.restore();
 }

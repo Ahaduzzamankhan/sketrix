@@ -151,6 +151,7 @@ export class CanvasEngine {
   private hoverCursor = '';
   private lastDocId: string | null = null;
   private lastPageId: string | null = null;
+  private lastFitKey: string | null = null;
   private hasFitted = false;
   private freeform: { points: Pt[]; layerId: string } | null = null;
   private laserTrail: { x: number; y: number; t: number }[] = [];
@@ -223,9 +224,26 @@ export class CanvasEngine {
     if (!doc || !page) {
       this.lastDocId = null;
       this.lastPageId = null;
+      this.lastFitKey = null;
       this.interaction = null;
       this.freeform = null;
       return;
+    }
+    // Refit when the page frame itself changes (workspace switch, page-size
+    // edit): without this the camera keeps the previous mode's framing and
+    // fixed-size pages render anchored at the centre origin, clipped.
+    const fitKey = [doc.id, page.id, doc.width, doc.height, doc.infinite ? 1 : 0, doc.workspace].join('|');
+    if (fitKey !== this.lastFitKey) {
+      const prev = (this.lastFitKey ?? '').split('|');
+      const structural =
+        this.lastFitKey === null ||
+        prev[0] !== doc.id ||
+        prev[2] !== String(doc.width) ||
+        prev[3] !== String(doc.height) ||
+        prev[4] !== (doc.infinite ? '1' : '0') ||
+        prev[5] !== doc.workspace;
+      this.lastFitKey = fitKey;
+      if (structural && doc.id === this.lastDocId && this.w > 0) this.fitPage();
     }
     if (doc.id !== this.lastDocId) {
       this.lastDocId = doc.id;
@@ -1467,7 +1485,7 @@ export class CanvasEngine {
       ctx.restore();
     }
 
-    drawPageContent(ctx, page, doc, { infinite: doc.infinite, viewRect, editingId: this.mode === 'edit' ? state.editingTextId : null, cull: true }, this.pdfBitmaps.get(page.id) ?? null);
+    drawPageContent(ctx, page, doc, { infinite: doc.infinite, viewRect, editingId: this.mode === 'edit' ? state.editingTextId : null, cull: true, pageBorder: this.mode === 'edit' }, this.pdfBitmaps.get(page.id) ?? null);
 
     if (this.mode === 'edit') this.renderWorldOverlays(ctx, doc, page);
     ctx.restore();
