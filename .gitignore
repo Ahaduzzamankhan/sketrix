@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+dist-web/
+*.tsbuildinfo
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Tests
+playwright-report/
+test-results/
+coverage/
+
+# Local tooling
+.freebuff/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local env
+.env
+.env.local

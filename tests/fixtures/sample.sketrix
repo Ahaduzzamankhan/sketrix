@@ -1,0 +1,429 @@
+{
+  "assets": {
+    "asset-logo": {
+      "dataUrl": "data:image/png;base64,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",
+      "id": "asset-logo",
+      "mime": "image/png",
+      "name": "logo.png"
+    }
+  },
+  "format": "sketrix",
+  "height": 720.0,
+  "id": "doc-sample",
+  "infinite": false,
+  "layers": [
+    {
+      "id": "layer-1",
+      "locked": false,
+      "name": "Layer 1",
+      "opacity": 1.0,
+      "visible": true
+    }
+  ],
+  "meta": {
+    "appVersion": "0.1.0",
+    "createdAt": 1735689600000,
+    "createdWith": "Sketrix",
+    "updatedAt": 1735689600000
+  },
+  "pages": [
+    {
+      "background": {
+        "color": "#FFFFFF",
+        "gridColor": "#E4E4E7",
+        "gridSize": 32,
+        "pattern": "dots"
+      },
+      "id": "page-1",
+      "notes": "Welcome everyone. Walk through the quarterly numbers and thank the team.",
+      "objects": [
+        {
+          "content": {
+            "paragraphs": [
+              {
+                "align": "left",
+                "lineHeight": 1.15,
+                "list": "none",
+                "runs": [
+                  {
+                    "bold": true,
+                    "color": "#0F172A",
+                    "family": "Inter",
+                    "size": 44.0,
+                    "text": "Quarterly "
+                  },
+                  {
+                    "bold": true,
+                    "color": "#2563EB",
+                    "family": "Inter",
+                    "size": 44.0,
+                    "text": "Review"
+                  }
+                ]
+              },
+              {
+                "align": "left",
+                "lineHeight": 1.3,
+                "list": "none",
+                "runs": [
+                  {
+                    "color": "#64748B",
+                    "family": "Inter",
+                    "size": 18.0,
+                    "text": "Sketrix sample deck exported from the Rust core"
+                  }
+                ]
+              }
+            ]
+          },
+          "height": 110.0,
+          "id": "obj-title",
+          "layerId": "layer-1",
+          "locked": false,
+          "opacity": 1.0,
+          "rotation": 0.0,
+          "style": {
+            "align": "left",
+            "backgroundColor": null,
+            "bold": false,
+            "color": "#0F172A",
+            "fontFamily": "Inter",
+            "fontSize": 24.0,
+            "italic": false,
+            "letterSpacing": 0.0,
+            "lineHeight": 1.2,
+            "padding": 4.0,
+            "underline": false
+          },
+          "type": "text",
+          "width": 780.0,
+          "x": 96.0,
+          "y": 64.0
+        },
+        {
+          "height": 170.0,
+          "id": "obj-card",
+          "layerId": "layer-1",
+          "locked": false,
+          "opacity": 1.0,
+          "rotation": 0.0,
+          "shape": "roundRect",
+          "style": {
+            "dash": "solid",
+            "fill": "#DBEAFE",
+            "fillOpacity": 1.0,
+            "opacity": 1.0,
+            "stroke": "#2563EB",
+            "strokeWidth": 2.5
+          },
+          "text": "Revenue up 18%",
+          "type": "shape",
+          "width": 300.0,
+          "x": 96.0,
+          "y": 220.0
+        },
+        {
+          "height": 170.0,
+          "id": "obj-ellipse",
+          "layerId": "layer-1",
+          "locked": false,
+          "opacity": 1.0,
+          "rotation": 0.0,
+          "shape": "ellipse",
+          "style": {
+            "dash": "dashed",
+            "fill": "#DCFCE7",
+            "fillOpacity": 1.0,
+            "opacity": 1.0,
+            "stroke": "#16A34A",
+            "strokeWidth": 3.0
+          },
+          "type": "shape",
+          "width": 180.0,
+          "x": 430.0,
+          "y": 220.0
+        },
+        {
+          "height": 150.0,
+          "id": "obj-star",
+          "layerId": "layer-1",
+          "locked": false,
+          "opacity": 0.9,
+          "rotation": 12.0,
+          "shape": "star",
+          "style": {
+            "dash": "solid",
+            "fill": "#FDE68A",
+            "fillOpacity": 1.0,
+            "opacity": 1.0,
+            "stroke": "#D97706",
+            "strokeWidth": 2.0
+          },
+          "type": "shape",
+          "width": 150.0,
+          "x": 650.0,
+          "y": 220.0
+        },
+        {
+          "height": 110.0,
+          "id": "obj-stroke",
+          "layerId": "layer-1",
+          "locked": false,
+          "opacity": 1.0,
+          "points": [
+            {
+              "p": 0.4,
+              "x": 96.0,
+              "y": 530.0
+            },
+            {
+              "p": 0.6,
+              "x": 150.0,
+              "y": 470.0
+            },
+            {
+              "p": 0.7,
+              "x": 210.0,
+              "y": 520.0
+            },
+            {
+              "p": 0.8,
+              "x": 280.0,
+              "y": 445.0
+            },
+            {
+              "p": 0.6,
+              "x": 350.0,
+              "y": 500.0
+            },
+            {
+              "p": 0.5,
+              "x": 420.0,
+              "y": 455.0
+            },
+            {
+              "p": 0.4,
+              "x": 516.0,
+              "y": 540.0
+            }
+          ],
+          "rotation": 0.0,
+          "style": {
+            "color": "#7C3AED",
+            "opacity": 0.95,
+            "smoothing": 0.6,
+            "stabilization": 0.3,
+            "tool": "fountain",
+            "width": 5.0
+          },
+          "type": "stroke",
+          "width": 420.0,
+          "x": 96.0,
+          "y": 440.0
+        },
+        {
+          "height": 150.0,
+          "id": "obj-sticky",
+          "layerId": "layer-1",
+          "locked": false,
+          "opacity": 1.0,
+          "rotation": -2.0,
+          "style": {
+            "fill": "#FEF3C7",
+            "fontFamily": "Inter",
+            "fontSize": 17.0,
+            "textColor": "#1F2937"
+          },
+          "text": "Ship the offline-first release",
+          "type": "sticky",
+          "width": 200.0,
+          "x": 860.0,
+          "y": 220.0
+        },
+        {
+          "assetId": "asset-logo",
+          "height": 64.0,
+          "id": "obj-image",
+          "layerId": "layer-1",
+          "locked": false,
+          "mask": "none",
+          "naturalHeight": 64.0,
+          "naturalWidth": 96.0,
+          "opacity": 1.0,
+          "rotation": 0.0,
+          "type": "image",
+          "width": 96.0,
+          "x": 1100.0,
+          "y": 64.0
+        },
+        {
+          "arrowEnd": true,
+          "arrowStart": false,
+          "end": {
+            "x": 430.0,
+            "y": 300.0
+          },
+          "height": 0.0,
+          "id": "obj-connector",
+          "layerId": "layer-1",
+          "locked": false,
+          "opacity": 1.0,
+          "rotation": 0.0,
+          "routing": "straight",
+          "start": {
+            "x": 396.0,
+            "y": 300.0
+          },
+          "style": {
+            "color": "#334155",
+            "dash": "solid",
+            "opacity": 1.0,
+            "width": 2.5
+          },
+          "type": "connector",
+          "width": 34.0,
+          "x": 396.0,
+          "y": 300.0
+        },
+        {
+          "height": 110.0,
+          "id": "obj-table",
+          "layerId": "layer-1",
+          "locked": false,
+          "opacity": 1.0,
+          "rotation": 0.0,
+          "rows": [
+            [
+              "Region",
+              "Revenue",
+              "Growth"
+            ],
+            [
+              "North",
+              "$1.2M",
+              "+18%"
+            ],
+            [
+              "South",
+              "$0.9M",
+              "+11%"
+            ]
+          ],
+          "style": {
+            "borderColor": "#CBD5E1",
+            "cellFill": "#FFFFFF",
+            "fontFamily": "Inter",
+            "fontSize": 14.0,
+            "headerFill": "#F1F5F9",
+            "textColor": "#0F172A"
+          },
+          "type": "table",
+          "width": 560.0,
+          "x": 96.0,
+          "y": 580.0
+        }
+      ],
+      "title": "Quarterly Review"
+    },
+    {
+      "background": {
+        "color": "#F8FAFC",
+        "gridColor": "#D4D4D8",
+        "gridSize": 24,
+        "pattern": "none"
+      },
+      "id": "page-2",
+      "notes": "Questions and answers.",
+      "objects": [
+        {
+          "content": {
+            "paragraphs": [
+              {
+                "align": "center",
+                "lineHeight": 1.2,
+                "list": "none",
+                "runs": [
+                  {
+                    "bold": true,
+                    "color": "#0F172A",
+                    "family": "Inter",
+                    "size": 56.0,
+                    "text": "Thank You"
+                  }
+                ]
+              },
+              {
+                "align": "center",
+                "lineHeight": 1.4,
+                "list": "none",
+                "runs": [
+                  {
+                    "color": "#2563EB",
+                    "family": "Inter",
+                    "size": 24.0,
+                    "text": "Questions?"
+                  }
+                ]
+              }
+            ]
+          },
+          "height": 120.0,
+          "id": "obj-thanks",
+          "layerId": "layer-1",
+          "locked": false,
+          "opacity": 1.0,
+          "rotation": 0.0,
+          "style": {
+            "align": "center",
+            "backgroundColor": null,
+            "bold": false,
+            "color": "#0F172A",
+            "fontFamily": "Inter",
+            "fontSize": 24.0,
+            "italic": false,
+            "letterSpacing": 0.0,
+            "lineHeight": 1.2,
+            "padding": 4.0,
+            "underline": false
+          },
+          "type": "text",
+          "width": 600.0,
+          "x": 340.0,
+          "y": 270.0
+        },
+        {
+          "height": 60.0,
+          "id": "obj-thanks-shape",
+          "layerId": "layer-1",
+          "locked": false,
+          "opacity": 1.0,
+          "rotation": 0.0,
+          "shape": "arrowRight",
+          "style": {
+            "dash": "solid",
+            "fill": "#2563EB",
+            "fillOpacity": 1.0,
+            "opacity": 1.0,
+            "stroke": null,
+            "strokeWidth": 0.0
+          },
+          "type": "shape",
+          "width": 240.0,
+          "x": 520.0,
+          "y": 420.0
+        }
+      ],
+      "title": "Thank You"
+    }
+  ],
+  "settings": {
+    "autosaveSeconds": 30,
+    "defaultFont": "Inter",
+    "gridSnap": false,
+    "objectSnap": true
+  },
+  "title": "Sketrix Sample Deck",
+  "version": 2,
+  "width": 1280.0,
+  "workspace": "presentation"
+}

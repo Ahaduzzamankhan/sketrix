@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens. Values are space-separated RGB channels used by the
+   Tailwind `channel()` helper in tailwind.config.js. */
+:root,
+[data-theme='light'] {
+  --c-bg: 247 248 250;
+  --c-surface: 255 255 255;
+  --c-panel: 240 242 245;
+  --c-elevated: 255 255 255;
+  --c-hover: 232 235 240;
+  --c-border: 225 229 235;
+  --c-border-strong: 176 186 200;
+  --c-text: 32 36 43;
+  --c-text-muted: 105 115 134;
+  --c-text-faint: 120 130 146;
+  --c-accent: 53 106 230;
+  --c-accent-hover: 42 90 205;
+  --c-accent-ink: 255 255 255;
+  --c-accent-soft: 219 232 253;
+  --c-danger: 214 69 69;
+  --c-danger-soft: 252 230 230;
+  --c-warn: 197 138 39;
+  --c-success: 37 134 90;
+  --c-canvas: 255 255 255;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --c-bg: 23 25 30;
+  --c-surface: 30 33 40;
+  --c-panel: 37 41 50;
+  --c-elevated: 37 41 50;
+  --c-hover: 52 58 69;
+  --c-border: 52 58 69;
+  --c-border-strong: 120 131 148;
+  --c-text: 236 239 244;
+  --c-text-muted: 160 168 181;
+  --c-text-faint: 160 168 181;
+  --c-accent: 109 145 242;
+  --c-accent-hover: 133 163 247;
+  --c-accent-ink: 10 12 18;
+  --c-accent-soft: 38 52 92;
+  --c-danger: 242 121 121;
+  --c-danger-soft: 69 18 18;
+  --c-warn: 227 179 65;
+  --c-success: 95 191 143;
+  --c-canvas: 30 33 40;
+  color-scheme: dark;
+}
+
+[data-theme='high-contrast'] {
+  --c-bg: 255 255 255;
+  --c-surface: 255 255 255;
+  --c-panel: 255 255 255;
+  --c-elevated: 255 255 255;
+  --c-hover: 229 229 229;
+  --c-border: 0 0 0;
+  --c-border-strong: 0 0 0;
+  --c-text: 0 0 0;
+  --c-text-muted: 0 0 0;
+  --c-text-faint: 24 24 24;
+  --c-accent: 0 0 204;
+  --c-accent-hover: 0 0 170;
+  --c-accent-ink: 255 255 255;
+  --c-accent-soft: 204 221 255;
+  --c-danger: 176 0 0;
+  --c-danger-soft: 255 204 204;
+  --c-warn: 140 77 0;
+  --c-success: 0 105 0;
+  --c-canvas: 245 245 245;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--c-bg));
+  color: rgb(var(--c-text));
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+canvas.sk-canvas {
+  touch-action: none;
+  display: block;
+}
+
+input[type='range'] {
+  accent-color: rgb(var(--c-accent));
+}
+
+input[type='color'] {
+  padding: 0;
+  border: 1px solid rgb(var(--c-border));
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--c-accent));
+  outline-offset: 1px;
+}
+
+.sk-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-border-strong)) transparent;
+}
+.sk-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.sk-scroll::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-border-strong));
+  border-radius: 8px;
+}
+.sk-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes sk-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sk-pop-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sk-toast-in {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.sk-anim-fade { animation: sk-fade-in 140ms ease-out; }
+.sk-anim-pop { animation: sk-pop-in 150ms ease-out; }
+.sk-anim-toast { animation: sk-toast-in 180ms ease-out; }
+
+[data-theme='high-contrast'] * {
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-anim-fade,
+  .sk-anim-pop,
+  .sk-anim-toast {
+    animation: none !important;
+  }
+}

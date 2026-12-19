@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Sketrix",
+  "version": "0.1.0",
+  "identifier": "com.sketrix.desktop",
+  "build": {
+    "beforeDevCommand": "bun run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "bun run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "title": "Sketrix",
+        "label": "main",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 640,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "Interactive whiteboard, notebook, presentation and PDF annotation",
+    "longDescription": "Sketrix is an offline-first desktop workspace that combines an infinite whiteboard, structured notebooks, slide presentations and PDF annotation with a professional pen engine and editable PowerPoint import/export.",
+    "copyright": "© 2026 Sketrix",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": ["sketrix"],
+        "name": "Sketrix Document",
+        "role": "Editor",
+        "mimeType": "application/x-sketrix"
+      }
+    ]
+  }
+}

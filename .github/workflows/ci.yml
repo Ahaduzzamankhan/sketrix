@@ -1,0 +1,150 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  frontend:
+    name: Frontend (typecheck, unit tests, web build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install
+      - name: Typecheck
+        run: bunx tsc --noEmit
+      - name: Unit tests (Vitest)
+        run: bunx vitest run
+      - name: Production web build
+        run: bun run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+          retention-days: 3
+
+  rust-core:
+    name: Rust core (tests + independent file validation)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+          key: rust-core
+      - name: Core unit and integration tests
+        run: cargo test -p sketrix-core --manifest-path src-tauri/Cargo.toml
+      - name: Export sample PDF/PPTX/SVG fixtures
+        run: cargo run -q -p sketrix-core --manifest-path src-tauri/Cargo.toml --example make_fixtures -- tests/fixtures
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate exported files with independent libraries
+        run: |
+          python -m pip install --quiet pypdf python-pptx pillow
+          python scripts/validate_outputs.py tests/fixtures
+
+  e2e:
+    name: End-to-end (Playwright, browser bridge)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+          key: rust-core
+      - name: Generate import fixtures with the Rust core
+        run: cargo run -q -p sketrix-core --manifest-path src-tauri/Cargo.toml --example make_fixtures -- tests/fixtures
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install
+      - name: Install Playwright Chromium
+        run: bunx playwright install --with-deps chromium
+      - name: Build web app
+        run: bun run build
+      - name: Run end-to-end tests
+        run: bunx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  desktop-build:
+    name: Desktop build (${{ matrix.name }})
+    needs: [frontend, rust-core]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x64
+            platform: ubuntu-22.04
+            args: ''
+          - name: Windows x64
+            platform: windows-latest
+            args: ''
+          - name: macOS Apple Silicon
+            platform: macos-latest
+            args: '--target aarch64-apple-darwin'
+            targets: aarch64-apple-darwin
+          - name: macOS Intel
+            platform: macos-latest
+            args: '--target x86_64-apple-darwin'
+            targets: x86_64-apple-darwin
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install Linux system dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libssl-dev libgtk-3-dev
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.targets || '' }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+          key: ${{ matrix.platform }}-${{ matrix.targets || 'native' }}
+      - name: Install frontend dependencies
+        run: bun install
+      - name: Generate application icons
+        run: bunx tauri icon src-tauri/icons/icon-source.png
+      - name: Build desktop bundles (no release publish)
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: ${{ matrix.args }}
+      - name: Collect bundle artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sketrix-${{ matrix.name }}
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            src-tauri/target/release/bundle/**
+            src-tauri/target/*/release/bundle/**
