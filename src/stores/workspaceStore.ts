@@ -62,6 +62,7 @@ interface WorkspaceState {
   shortcutOverrides: Record<string, string[]>;
   isFullscreen: boolean;
   homeRequested: boolean;
+  boardMode: boolean;
 
   setTheme: (theme: ThemeMode) => void;
   setLayout: (patch: Partial<Pick<WorkspaceState, 'leftPanelWidth' | 'rightPanelWidth' | 'rightPanelOpen' | 'pageNavigatorOpen' | 'notesOpen' | 'showRulers'>>) => void;
@@ -84,6 +85,7 @@ interface WorkspaceState {
   setPresenterIndex: (index: number) => void;
   patchPresenter: (patch: Partial<PresenterState>) => void;
   setFullscreen: (fullscreen: boolean) => void;
+  setBoardMode: (v: boolean) => void;
   setHomeRequested: (v: boolean) => void;
   applyPreferences: (prefs: Record<string, unknown>) => void;
 }
@@ -115,6 +117,7 @@ export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
   shortcutOverrides: {},
   isFullscreen: false,
   homeRequested: false,
+  boardMode: false,
 
   setTheme: (theme) => set({ theme }),
   setLayout: (patch) => set(patch),
@@ -148,6 +151,7 @@ export const useWorkspaceStore = create<WorkspaceState>()((set, get) => ({
   setPresenterIndex: (index) => set({ presenter: { ...get().presenter, index, blank: false } }),
   patchPresenter: (patch) => set({ presenter: { ...get().presenter, ...patch } }),
   setFullscreen: (isFullscreen) => set({ isFullscreen }),
+  setBoardMode: (boardMode) => set({ boardMode }),
   setHomeRequested: (homeRequested) => set({ homeRequested }),
   applyPreferences: (prefs) => {
     const patch: Partial<WorkspaceState> = {};

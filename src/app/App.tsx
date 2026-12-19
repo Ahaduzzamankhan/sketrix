@@ -17,6 +17,7 @@ import { Inspector } from '../panels/Inspector';
 import { StatusBar } from '../panels/StatusBar';
 import { PageNavigator } from '../panels/PageNavigator';
 import { CanvasHost } from '../workspace/CanvasHost';
+import { BoardBar } from '../workspace/BoardMode';
 import { HomeScreen } from '../workspace/HomeScreen';
 import { PresenterOverlay } from '../workspace/PresenterOverlay';
 import { Dialogs } from '../dialogs/Dialogs';
@@ -81,6 +82,7 @@ export function App() {
   const pageNavigatorOpen = useWorkspaceStore((s) => s.pageNavigatorOpen);
   const notesOpen = useWorkspaceStore((s) => s.notesOpen);
   const presenterActive = useWorkspaceStore((s) => s.presenter.active);
+  const boardMode = useWorkspaceStore((s) => s.boardMode);
   const homeRequested = useWorkspaceStore((s) => s.homeRequested);
   const savedAt = useDocumentStore((s) => s.savedAt);
   const libraryQuery = useWorkspaceStore((s) => s.libraryQuery);
@@ -163,6 +165,11 @@ export function App() {
     <div className="flex h-full flex-col bg-app text-ink">
       {showHome ? (
         <HomeScreen />
+      ) : boardMode ? (
+        <main className="relative flex min-h-0 flex-1 flex-col">
+          <CanvasHost />
+          <BoardBar />
+        </main>
       ) : (
         <>
           <TopBar />

@@ -141,19 +141,20 @@ function SettingsDialog({ onClose }: { onClose: () => void }) {
   const setLayout = useWorkspaceStore((s) => s.setLayout);
   const docSettings = useDocumentStore((s) => s.doc?.settings);
   const setDocSettings = useDocumentStore((s) => s.setSettings);
-  const docInfo = useDocumentStore((s) => {
-    const d = s.doc;
-    if (!d) return null;
-    return {
-      title: d.title,
-      workspace: d.workspace,
-      pages: d.pages.length,
-      objects: d.pages.reduce((sum, p) => sum + p.objects.length, 0),
-      createdAt: d.meta.createdAt,
-      updatedAt: d.meta.updatedAt,
-      sizeText: d.infinite ? 'Infinite canvas' : `${d.width} × ${d.height}`,
-    };
-  });
+  // NOTE: select the doc object itself (stable reference). Returning a fresh
+  // object literal from a Zustand selector causes an infinite render loop.
+  const docForInfo = useDocumentStore((s) => s.doc);
+  const docInfo = docForInfo
+    ? {
+        title: docForInfo.title,
+        workspace: docForInfo.workspace,
+        pages: docForInfo.pages.length,
+        objects: docForInfo.pages.reduce((sum, p) => sum + p.objects.length, 0),
+        createdAt: docForInfo.meta.createdAt,
+        updatedAt: docForInfo.meta.updatedAt,
+        sizeText: docForInfo.infinite ? 'Infinite canvas' : `${docForInfo.width} × ${docForInfo.height}`,
+      }
+    : null;
 
   const applyTheme = (next: ThemeMode) => {
     setTheme(next);
@@ -268,6 +269,7 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
       { id: 'saveas', label: 'Save as…', hint: 'New file', run: () => void saveCurrent(true) },
       { id: 'export', label: 'Export document…', hint: 'PDF, PPTX, images', run: () => ws.openDialog('export') },
       { id: 'present', label: 'Start presentation', hint: 'F5', run: () => ws.startPresenter(Math.max(0, doc.doc?.pages.findIndex((p) => p.id === doc.activePageId) ?? 0)) },
+      { id: 'board', label: 'Teach board mode (distraction-free)', hint: 'Esc to exit', run: () => ws.setBoardMode(true) },
       { id: 'undo', label: 'Undo', hint: 'Ctrl+Z', run: () => doc.undo() },
       { id: 'redo', label: 'Redo', hint: 'Ctrl+Shift+Z', run: () => doc.redo() },
       { id: 'selectall', label: 'Select all objects', hint: 'Ctrl+A', run: () => doc.selectAll() },

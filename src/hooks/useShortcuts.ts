@@ -66,6 +66,7 @@ export function useShortcuts(): void {
       // Escape always works (commit text, close dialog, stop presenting).
       if (e.key === 'Escape') {
         if (doc.editingTextId) { doc.endTextEdit(true); e.preventDefault(); return; }
+        if (ws.boardMode) { ws.setBoardMode(false); e.preventDefault(); return; }
         if (ws.activeDialog) { ws.closeDialog(); e.preventDefault(); return; }
         if (ws.presenter.active) { ws.stopPresenter(); e.preventDefault(); return; }
         return;

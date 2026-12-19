@@ -81,6 +81,9 @@ export const DOCUMENT_TEMPLATES: TemplateDef[] = [
   { id: 'wb-music-staff', name: 'Music notation', description: 'Ruled staff lines for composition', workspace: 'whiteboard', width: 1280, height: 720, infinite: true, background: defaultBackground({ color: '#FFFFFF', pattern: 'lines', gridSize: 18, gridColor: '#CBD5E1' }), pages: 1 },
   { id: 'wb-geometry-dots', name: 'Geometry dots', description: 'Dot grid for construction and geometry', workspace: 'whiteboard', width: 1280, height: 720, infinite: true, background: defaultBackground({ color: '#FFFFFF', pattern: 'dots', gridSize: 24, gridColor: '#94A3B8' }), pages: 1 },
   { id: 'notebook-blank', name: 'Blank notebook', description: 'A4 portrait pages, no ruling', workspace: 'notebook', width: 794, height: 1123, infinite: false, background: defaultBackground({ color: '#FFFFFF', pattern: 'none' }), pages: 1 },
+  // Teaching boards (dark, high-contrast ink for projector/classroom use)
+  { id: 'board-black', name: 'Classroom blackboard', description: 'Dark board for bright chalk-style ink', workspace: 'whiteboard', width: 1920, height: 1080, infinite: true, background: defaultBackground({ color: '#0C0F12', pattern: 'none' }), pages: 1 },
+  { id: 'board-green', name: 'Deep green board', description: 'Traditional chalkboard green', workspace: 'whiteboard', width: 1920, height: 1080, infinite: true, background: defaultBackground({ color: '#0E2019', pattern: 'none' }), pages: 1 },
 ];
 
 export function createDocument(opts: { title?: string; templateId?: string; workspace?: WorkspaceType; width?: number; height?: number; infinite?: boolean; background?: BackgroundSettings } = {}): SketrixDocument {

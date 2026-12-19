@@ -7,6 +7,7 @@ import type {
   ConnectorObject,
   Rect,
   ShapeKind,
+  ShapeObject,
   SketrixObject,
   StrokeObject,
   StrokePoint,
@@ -278,6 +279,9 @@ export function scaleObject<T extends SketrixObject>(obj: T, sx: number, sy: num
     out.end = { ...obj.end, x: ox + (obj.end.x - ox) * sx, y: oy + (obj.end.y - oy) * sy };
     out.style = { ...obj.style, width: clamp(obj.style.width * Math.sqrt(Math.abs(sx * sy)), 0.5, 80) };
     return syncConnectorBounds(out as ConnectorObject) as T;
+  } else if (out.type === 'shape' && obj.type === 'shape' && obj.points) {
+    // Freeform points are in local box coordinates: scale them with the box.
+    (out as ShapeObject).points = obj.points.map((p) => ({ x: p.x * sx, y: p.y * sy }));
   } else if (out.type === 'text' && obj.type === 'text') {
     // Text boxes reflow: scale the box, not the glyph size.
   }

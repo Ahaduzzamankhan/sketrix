@@ -4,8 +4,8 @@
 
 import { useEffect, useState } from 'react';
 import {
-  BookOpen, Contrast, Download, FileText, Keyboard, Maximize, Minimize, Moon, PanelRight, Play, Presentation, Redo2,
-  Save, Search, Settings, SquarePen, Sun, Undo2, Upload,
+  BookOpen, Contrast, Download, FileText, GraduationCap, Keyboard, Maximize, Minimize, Moon, PanelRight, Play,
+  Presentation, Redo2, Save, Search, Settings, SquarePen, Sun, Undo2, Upload,
 } from 'lucide-react';
 import { useDocumentStore } from '../stores/documentStore';
 import { useWorkspaceStore, type ThemeMode } from '../stores/workspaceStore';
@@ -170,6 +170,12 @@ export function TopBar() {
           className="mx-auto h-8 w-full max-w-[420px] rounded-md border border-transparent bg-transparent px-2 text-center text-sm font-medium text-ink hover:border-line focus:border-line focus:bg-panel"
         />
       </div>
+      <IconBtn
+        label="Teach board mode — distraction-free full-screen canvas (Esc to exit)"
+        onClick={() => useWorkspaceStore.getState().setBoardMode(true)}
+      >
+        <GraduationCap size={17} />
+      </IconBtn>
       <IconBtn label={`Theme: ${theme}. Click to change.`} onClick={cycleTheme}>
         <ThemeIcon theme={theme} />
       </IconBtn>

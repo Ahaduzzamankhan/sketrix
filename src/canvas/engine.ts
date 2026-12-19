@@ -571,6 +571,10 @@ export class CanvasEngine {
       return;
     }
 
+    // Selection handles take precedence over drawing tools: grabbing a corner
+    // of the current selection resizes/rotates it instead of starting a stroke.
+    if (this.tryBeginHandleDrag(e, s, world)) return;
+
     const ts = useToolStore.getState();
     const layerId = this.activeLayerId();
 
@@ -681,6 +685,33 @@ export class CanvasEngine {
     }
   };
 
+  /** If the press lands on a selection handle, begin resize/rotate. Returns true when handled. */
+  private tryBeginHandleDrag(e: PointerEvent, s: Pt, world: Pt): boolean {
+    const store = useDocumentStore.getState();
+    const doc = store.doc;
+    const page = selectActivePage(store);
+    if (!doc || !page || store.selection.length === 0) return false;
+    const lockedLayers = lockedLayersOf(doc);
+    const selObjs = page.objects.filter((o) => store.selection.includes(o.id));
+    const bounds = boundsOfObjects(selObjs);
+    const transformable = selObjs.filter((o) => isTransformable(o, lockedLayers));
+    if (!bounds || transformable.length === 0) return false;
+    const handle = this.handleAt(s.x, s.y, bounds);
+    if (!handle) return false;
+    const before = store.snapshot();
+    if (!before) return false;
+    const ids = transformable.map((o) => o.id);
+    this.capture(e);
+    if (handle === 'rotate') {
+      const center = { x: bounds.x + bounds.w / 2, y: bounds.y + bounds.h / 2 };
+      this.interaction = { kind: 'rotate', before, center, startAngle: Math.atan2(world.y - center.y, world.x - center.x), originals: transformable, ids, moved: false };
+    } else {
+      this.interaction = { kind: 'resize', before, handle, bounds, originals: transformable, ids, moved: false };
+    }
+    this.refreshCursor();
+    return true;
+  }
+
   private selectPointerDown(e: PointerEvent, s: Pt, world: Pt): void {
     const store = useDocumentStore.getState();
     const doc = store.doc;
@@ -690,26 +721,7 @@ export class CanvasEngine {
     const hidden = hiddenLayersOf(doc);
     const zoom = this.cam.scale;
 
-    const selObjs = page.objects.filter((o) => store.selection.includes(o.id));
-    const bounds = boundsOfObjects(selObjs);
-    const transformable = selObjs.filter((o) => isTransformable(o, lockedLayers));
-    if (bounds && transformable.length > 0) {
-      const handle = this.handleAt(s.x, s.y, bounds);
-      if (handle) {
-        const before = store.snapshot();
-        if (!before) return;
-        const ids = transformable.map((o) => o.id);
-        this.capture(e);
-        if (handle === 'rotate') {
-          const center = { x: bounds.x + bounds.w / 2, y: bounds.y + bounds.h / 2 };
-          this.interaction = { kind: 'rotate', before, center, startAngle: Math.atan2(world.y - center.y, world.x - center.x), originals: transformable, ids, moved: false };
-        } else {
-          this.interaction = { kind: 'resize', before, handle, bounds, originals: transformable, ids, moved: false };
-        }
-        this.refreshCursor();
-        return;
-      }
-    }
+    if (this.tryBeginHandleDrag(e, s, world)) return;
 
     const hit = hitTestObjects(page.objects.filter((o) => !hidden.has(o.layerId)), world, 6 / zoom, true);
     if (hit) {

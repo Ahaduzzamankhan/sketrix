@@ -31,10 +31,10 @@ export default {
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       fontSize: {
-        '2xs': ['10px', '14px'],
-        xs: ['11px', '16px'],
-        sm: ['12px', '17px'],
-        base: ['13px', '19px'],
+        '2xs': ['11px', '15px'],
+        xs: ['12px', '17px'],
+        sm: ['13px', '19px'],
+        base: ['14px', '20px'],
       },
       boxShadow: {
         panel: '0 1px 2px rgb(0 0 0 / 0.06)',
